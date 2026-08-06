@@ -3,7 +3,7 @@ import { commentsCollection } from "../name";
 import env from "@/env";
 import { Permission, Role } from "node-appwrite";
 
-export default async function createAnswerCollection() {
+export default async function createCommentCollection() {
   await tables.createTable({
     databaseId: env.appwrite.databaseId,
     name: commentsCollection,

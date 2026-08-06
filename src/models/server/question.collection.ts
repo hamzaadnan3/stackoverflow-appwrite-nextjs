@@ -1,4 +1,4 @@
-import { tables, users } from "@/models/server/config";
+import { tables } from "@/models/server/config";
 import { questionsCollection } from "../name";
 import env from "@/env";
 import { Permission, Role } from "node-appwrite";
@@ -29,9 +29,8 @@ export default async function createQuestionCollection() {
         key: "tags",
         type: "varchar",
         size: 50,
-        required: true,
-        undefined: true,
-        Array: true,
+        required: false,
+        array: true,
       },
       {
         key: "attachmentId",

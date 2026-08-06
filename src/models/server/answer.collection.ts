@@ -1,5 +1,5 @@
 import { tables } from "@/models/server/config";
-import { answersCollection } from "../name";
+import { answersCollection, questionsCollection } from "../name";
 import env from "@/env";
 import { Permission, Role } from "node-appwrite";
 
@@ -22,8 +22,12 @@ export default async function createAnswerCollection() {
       },
       {
         key: "questionId",
-        type: "varchar",
-        size: 50,
+        type: "relationship",
+        relatedTableId: questionsCollection,
+        relationType: "One-to-many",
+        twoWay: true,
+        twoWayKey: "items",
+        onDelete: "cascade",
         required: true,
       },
     ],
