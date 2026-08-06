@@ -21,12 +21,16 @@ export default async function createVoteCollection() {
       },
       {
         key: "type",
-        type: "varchar",
+        type: "enum",
+        elements: ["answer", "question"],
+
         required: true,
       },
       {
         key: "voteStatus",
-        type: "varchar",
+        type: "enum",
+        elements: ["upvote", "downvote"],
+
         required: true,
       },
     ],
